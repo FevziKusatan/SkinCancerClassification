@@ -57,50 +57,19 @@ model=models.Sequential()
 model.add(layers.Input(shape=(224, 224, 3)))
 model.add(data_augmentation)
 model.add(layers.Rescaling(1./255)) #Normalization
+model.add(layers.Conv2D(32, (3, 3), activation='relu'))
+model.add(layers.MaxPooling2D((2, 2)))
+model.add(layers.Conv2D(64, (3, 3), activation='relu'))
+model.add(layers.MaxPooling2D((2, 2)))
+model.add(layers.Conv2D(128, (3, 3), activation='relu'))
+model.add(layers.MaxPooling2D((2, 2)))
+model.add(layers.Conv2D(128, (3, 3), activation='relu'))
+model.add(layers.MaxPooling2D((2, 2)))
 
-#BLOCK 1
-model.add(layers.Conv2D(32, (3,3), padding='same'))
-model.add(layers.BatchNormalization())
-model.add(layers.Activation('relu'))
-model.add(layers.Conv2D(32, (3,3), padding='same'))
-model.add(layers.BatchNormalization())
-model.add(layers.Activation('relu'))
-model.add(layers.MaxPooling2D((2,2)))
-model.add(layers.Dropout(0.25))
-
-# BLOCK 2
-model.add(layers.Conv2D(64, (3,3), padding='same'))
-model.add(layers.BatchNormalization())
-model.add(layers.Activation('relu'))
-model.add(layers.Conv2D(64, (3,3), padding='same'))
-model.add(layers.BatchNormalization())
-model.add(layers.Activation('relu'))
-model.add(layers.MaxPooling2D((2,2)))
-model.add(layers.Dropout(0.25))
-
-# BLOCK 3
-model.add(layers.Conv2D(128, (3,3), padding='same'))
-model.add(layers.BatchNormalization())
-model.add(layers.Activation('relu'))
-model.add(layers.Conv2D(128, (3,3), padding='same'))
-model.add(layers.BatchNormalization())
-model.add(layers.Activation('relu'))
-model.add(layers.MaxPooling2D((2,2)))
-model.add(layers.Dropout(0.3))
-
-# BLOCK 4
-model.add(layers.Conv2D(256, (3,3), padding='same'))
-model.add(layers.BatchNormalization())
-model.add(layers.Activation('relu'))
-model.add(layers.MaxPooling2D((2,2)))
-model.add(layers.Dropout(0.3))
-
-# CLASSIFIER
-model.add(layers.GlobalAveragePooling2D())
-model.add(layers.Dense(256))
-model.add(layers.BatchNormalization())
-model.add(layers.Activation('relu'))
-model.add(layers.Dropout(0.5))
+# Classification Layers
+model.add(layers.Flatten())
+model.add(layers.Dense(512, activation='relu'))
+model.add(layers.Dropout(0.5)) 
 model.add(layers.Dense(1, activation='sigmoid'))
 model.summary()
 
