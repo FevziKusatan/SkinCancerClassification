@@ -1,4 +1,4 @@
-# 🔬 Skin Cancer Classification
+#  Skin Cancer Classification
 
 > Dermoskopik görüntüler üzerinde **sıfırdan tasarlanmış özel CNN mimarileri** ile iyi huylu **(benign)** ve kötü huylu **(malignant)** cilt kanseri sınıflandırması.
 > Bu repoda 4 farklı mimari denenmiş, en iyi sonucu veren model commit edilmiştir.
@@ -13,20 +13,6 @@
 
 ---
 
-## 📋 İçindekiler
-
-- [Proje Hakkında](#-proje-hakkında)
-- [Veri Seti Yapısı](#-veri-seti-yapısı)
-- [Ortak Ayarlar](#-ortak-ayarlar)
-- [Deneme 1 — Temel CNN](#-deneme-1--temel-cnn)
-- [Deneme 2 — Derin CNN + GlobalAvgPool](#-deneme-2--derin-cnn--globalavgpool)
-- [Deneme 3 — Genişletilmiş CNN + Dense(256)](#-deneme-3--genişletilmiş-cnn--dense256)
-- [Deneme 4 — Genişletilmiş CNN + Dense(512)](#-deneme-4--genişletilmiş-cnn--dense512)
-- [Genel Karşılaştırma](#-genel-karşılaştırma)
-- [Kurulum ve Kullanım](#-kurulum-ve-kullanım)
-- [Gereksinimler](#-gereksinimler)
-
----
 
 ##  Proje Hakkında
 
@@ -59,7 +45,7 @@ dataset/
 
 ---
 
-## ⚙️ Ortak Ayarlar
+##  Ortak Ayarlar
 
 Tüm denemelerde aşağıdaki sabit ayarlar kullanılmıştır:
 
@@ -156,7 +142,7 @@ model.add(layers.Dense(1, activation='sigmoid'))
 
 ---
 
-## 🧪 Deneme 2 — Derin CNN + GlobalAvgPool
+##  Deneme 2 — Derin CNN + GlobalAvgPool
 
 ### Mimari
 
@@ -393,7 +379,7 @@ model.compile(
 
 ---
 
-## 📊 Genel Karşılaştırma
+##  Genel Karşılaştırma
 
 | | Deneme 1 | Deneme 2 | Deneme 3 | Deneme 4  |
 |--|:-:|:-:|:-:|:-:|
@@ -508,7 +494,7 @@ Python: **3.8+**
 
 ---
 
-## 📄 Lisans
+##  Lisans
 
 Bu proje MIT Lisansı ile lisanslanmıştır.
 
@@ -516,6 +502,5 @@ Bu proje MIT Lisansı ile lisanslanmıştır.
 
 <div align="center">
 
-⭐ Projeyi beğendiyseniz star vermeyi unutmayın!
 
 </div>
